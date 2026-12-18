@@ -32,7 +32,7 @@
 <script>(function(d){try{var q=location.search.match(/[?&]modo=(claro|escuro)\b/),m=q?q[1]:localStorage.getItem("l01-modo");if(m==="escuro"||m==="claro")d.setAttribute("data-modo",m)}catch(e){}
 try{if(location.search.indexOf("sem-vinheta")>-1||location.hash.length>1)return;var v=null;try{v=sessionStorage.getItem("l01-vinheta")}catch(e){}if(v==="1")return;try{sessionStorage.setItem("l01-vinheta","1")}catch(e){}d.className+=" vin-on"+(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?" vin-calma":"");var ok=function(){d.className+=" fontes"};try{Promise.race([document.fonts.load("500 40px 'Playfair Display'"),new Promise(function(r){setTimeout(r,1200)})]).then(ok,ok)}catch(e){ok()}}catch(e){}})(document.documentElement);</script>
 <link rel="preload" as="image" href="assets/retrato.webp" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="css/base.css?v=066a4a9b">
+<link rel="stylesheet" href="css/base.css?v=0fff6f81">
 <link rel="stylesheet" href="css/tema.css?v=564c37b9">
 <!-- sem JavaScript tudo funciona, menos a troca de versão (o botão some); carregamento e vinheta não existem -->
 <noscript><style>.modo,.vin{display:none!important}</style></noscript>
@@ -78,12 +78,12 @@ try{if(location.search.indexOf("sem-vinheta")>-1||location.hash.length>1)return;
 <!-- O conteúdo da coluna é gerado a partir dos dados da página (não edite à mão entre os marcadores).
      É a versão publicada: a página abre montada, sem depender de JavaScript. -->
 <!-- lk:inicio -->
-<header class="ab" id="topo">
+<header class="ab" id="topo" style="--fig-r:0.7285">
   <div class="ab-cena">
     <div class="conj">
       <div class="anel-mov" id="anel" aria-hidden="true"><i class="anel"></i></div>
       <div class="disco"><div class="ab-par" id="par"><div class="ab-masc">
-        <img class="ab-fig" src="assets/retrato.webp" alt="Dra. Isadora Bartz de frente, de uniforme branco, com os braços cruzados." width="760" height="1212" decoding="async" fetchpriority="high">
+        <img class="ab-fig" src="assets/retrato.webp" alt="Dra. Isadora Bartz sorrindo, de uniforme branco, com a mão no queixo." width="883" height="1212" decoding="async" fetchpriority="high">
       </div></div></div>
     </div>
   </div>
@@ -112,7 +112,7 @@ try{if(location.search.indexOf("sem-vinheta")>-1||location.hash.length>1)return;
 
 <section class="sec lado-d" id="sobre" aria-labelledby="t-sobre">
   <span class="etq rv">Sobre mim</span>
-  <div class="sobre-fig rv" style="--sobre-r:0.7283"><i class="sobre-anel" aria-hidden="true"></i><img src="assets/sobre.webp" alt="Dra. Isadora Bartz sorrindo, de uniforme branco, com a mão no queixo." width="1000" height="1373" loading="lazy" decoding="async"></div>
+  <div class="sobre-fig rv" style="--sobre-r:0.6276"><i class="sobre-anel" aria-hidden="true"></i><img src="assets/sobre.webp" alt="Dra. Isadora Bartz de frente, de uniforme branco, com os braços cruzados." width="900" height="1434" loading="lazy" decoding="async"></div>
   <h2 class="rv tit sobre-tit" id="t-sobre"><span class="pal"><span style="--i:0">Amo</span></span> <span class="pal"><span style="--i:1">o</span></span> <span class="pal"><span style="--i:2">que</span></span> <span class="pal"><span style="--i:3"><em>faço.</em></span></span></h2>
   <p class="sobre-ab rv">Amo estudar, me atualizar, crescer e me desafiar.</p>
   <p class="sobre-txt rv">Cada rosto apresenta características únicas. Por isso, a escolha deve ser estratégica e individualizada, respeitando a anatomia e as necessidades de cada paciente.</p>
@@ -181,8 +181,8 @@ try{if(location.search.indexOf("sem-vinheta")>-1||location.hash.length>1)return;
 <!-- lk:fim -->
 </div>
 
-<script src="js/dados.js?v=5c1e8bc8" defer></script>
-<script src="js/monta.js?v=2ab9145f" defer></script>
+<script src="js/dados.js?v=4c411365" defer></script>
+<script src="js/monta.js?v=d5c4f22a" defer></script>
 <script src="js/main.js?v=60956466" defer></script>
 </body>
 </html>

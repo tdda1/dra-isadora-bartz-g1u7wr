@@ -595,7 +595,7 @@
       corpo: [notaOab(oabP),
         campo({ rotulo: 'Nome', c: 'perfil.nome', limite: L.nome, oab: oabP }),
         campo({ rotulo: 'Linha de apresentação', c: 'perfil.linha', tipo: 'area', limite: L.linha, oab: oabP }),
-        PUB.perfil.local != null ? campo({ rotulo: 'Cidade (aparece acima do nome)', c: 'perfil.local', limite: L.local, oab: oabP }) : null,
+        PUB.perfil.local != null ? campo({ rotulo: 'Cidade', c: 'perfil.local', limite: L.local, oab: oabP, dica: 'Ex.: Goiânia · GO. Sai em letra pequena, junto da apresentação.' }) : null,
         campoImagem({ rotulo: 'Retrato', c: 'perfil.retrato', regra: 'retrato' }),
         campo({ rotulo: 'Descrição do retrato (para quem não enxerga a imagem)', c: 'perfil.retrato.alt', tipo: 'area', limite: 160 }),
         (PUB.perfil.registro != null || PUB.perfil.oab != null) ? campo({ rotulo: CONS.rotuloRegistro || 'Registro no conselho', c: PUB.perfil.registro != null ? 'perfil.registro' : 'perfil.oab', soLeitura: true, dica: (CONS.dicaRegistro || 'Obrigatório na publicidade da profissão.') + ' Fica fixo: o painel não muda o registro.' }) : null]

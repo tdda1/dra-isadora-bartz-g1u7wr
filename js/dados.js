@@ -18,7 +18,7 @@ window.LK_DADOS = {
     linha: 'Cirurgiã-dentista · Harmonização\u00a0Orofacial',
     local: 'Goiânia · GO',
     registro: 'CRO-GO 22136',
-    retrato: { src: 'assets/retrato.webp', largura: 760, altura: 1212, alt: 'Dra. Isadora Bartz de frente, de uniforme branco, com os braços cruzados.' }
+    retrato: { src: 'assets/retrato.webp', largura: 883, altura: 1212, enquadramento: 'meio-corpo', alt: 'Dra. Isadora Bartz sorrindo, de uniforme branco, com a mão no queixo.' }
   },
   principal: {
     visivel: true,
@@ -37,7 +37,7 @@ window.LK_DADOS = {
       // eventos e onde atende como fato. Sem formação (não há fonte pública) e sem procedimento cirúrgico
       id: 'sobre', tipo: 'sobre', visivel: true,
       etiqueta: 'Sobre mim', titulo: 'Amo o que *faço.*',
-      foto: { src: 'assets/sobre.webp', largura: 1000, altura: 1373, alt: 'Dra. Isadora Bartz sorrindo, de uniforme branco, com a mão no queixo.' },
+      foto: { src: 'assets/sobre.webp', largura: 900, altura: 1434, alt: 'Dra. Isadora Bartz de frente, de uniforme branco, com os braços cruzados.' },
       abertura: 'Amo estudar, me atualizar, crescer e me desafiar.',
       paragrafos: ['Cada rosto apresenta características únicas. Por isso, a escolha deve ser estratégica e individualizada, respeitando a anatomia e as necessidades de cada paciente.'],
       destaque: 'Quando escolhemos cuidar de pessoas, estudar e evoluir se tornam prioridade.',

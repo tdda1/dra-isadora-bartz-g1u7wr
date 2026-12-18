@@ -90,6 +90,13 @@
       return esc(w.slice(0, k)) + '&shy;' + esc(w.slice(k));
     }).join(' ');
   }
+  // WhatsApp do Brasil: 55 + DDD que existe + celular de 9 dígitos (começa com 9) ou fixo de 8 (começa de 2 a 5).
+  // Pega o 55 repetido, o 0 de longa distância e o DDD trocado ("555502799244", "555581998143" passavam na conta de 12–13)
+  var DDD = ' 11 12 13 14 15 16 17 18 19 21 22 24 27 28 31 32 33 34 35 37 38 41 42 43 44 45 46 47 48 49 51 53 54 55 61 62 63 64 65 66 67 68 69 71 73 74 75 77 79 81 82 83 84 85 86 87 88 89 91 92 93 94 95 96 97 98 99 ';
+  function zapValido(n) {
+    var d = String(n || '').replace(/\D/g, '');
+    return /^55\d{10,11}$/.test(d) && DDD.indexOf(' ' + d.slice(2, 4) + ' ') > -1 && (/^9\d{8}$/.test(d.slice(4)) || /^[2-5]\d{7}$/.test(d.slice(4)));
+  }
   function zap(principal) {
     return 'https://wa.me/' + String(principal.numero || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(principal.mensagem || '');
   }
@@ -115,7 +122,7 @@
   /* ---------- partes da página ---------- */
   function abertura(D) {
     var nome = String(D.perfil.nome || '').trim().split(/\s+/);
-    // o título (Dra., Dr., Prof.) sai do nome grande e fica numa linha pequena acima dele: "Dra." / "Isadora" / "Bartz"
+    // o título (Dra., Dr., Prof.) sai do nome grande e fica numa linha pequena acima dele: "Dra." / "Maria" / "Souza"
     var pre = /^(Dr|Dra|Prof|Profa)\.?$/i.test(nome[0] || '') && nome.length > 2 ? nome.shift() : '';
     var l1 = nome.slice(0, 1).join(' '), l2 = nome.slice(1).join(' ');
     // cada letra sobe sozinha; o espaço fica como texto (uma caixa em linha só com espaço some)
@@ -235,14 +242,15 @@
     // serviços: cada cartão abre o WhatsApp com a mensagem do serviço (sem preço: o valor fica para a conversa)
     servicos: function (b, D) {
       var msg = String(b.mensagem || 'Olá! Vim pela sua página de links e quero saber sobre {servico}.');
-      return cabeca(b) + '  <ul class="servs">\n' + (b.itens || []).map(function (it, i) {
+      var acao = esc(b.acao || 'Perguntar pelo WhatsApp');
+      return cabeca(b) + (ABERTAS ? '  <p class="tipo servs-acao rv">' + acao + '</p>\n' : '') + '  <ul class="servs">\n' + (b.itens || []).map(function (it, i) {
         var link = zap({ numero: D.principal.numero, mensagem: msg.replace(/\{servico\}/g, it.nome || '') });
         return '    <li class="rv">\n' +
           '      <a class="serv" href="' + esc(link) + '" target="_blank" rel="noopener" aria-label="' + esc(it.nome + ': ' + String(b.acao || 'perguntar pelo WhatsApp').toLowerCase() + '. Abre em outra aba.') + '">\n' +
           '        <span class="serv-n" aria-hidden="true">' + (i < 9 ? '0' : '') + (i + 1) + '</span>\n' +
           '        <strong class="serv-nome">' + esc(it.nome) + '</strong>\n' +
           (it.texto ? '        <span class="serv-txt">' + esc(it.texto) + '</span>\n' : '') +
-          '        <span class="tipo serv-acao">' + esc(b.acao || 'Perguntar pelo WhatsApp') + '</span>\n' +
+          (ABERTAS ? '' : '        <span class="tipo serv-acao">' + acao + '</span>\n') +
           '        ' + VAI + '\n' +
           '      </a>\n' +
           '    </li>';
@@ -304,6 +312,8 @@
       '</section>';
   }
 
+  // palavra de até 2 letras (e, de, da, do, &amp;, ·) presa à seguinte por espaço que não quebra
+  function cola(t) { return String(t).replace(/(^|\s)((?:&amp;|·|[A-Za-zÀ-ÿ]{1,2})) (?=\S)/g, '$1$2&nbsp;'); }
   // o registro no conselho (OAB, CRM e RQE, CRO, CRP...), obrigatório na publicidade de quem tem conselho
   function registro(D) { return String(D.perfil.registro != null ? D.perfil.registro : (D.perfil.oab || '')).trim(); }
   function rodape(D) {
@@ -313,7 +323,7 @@
     var n = String(D.perfil.nome || '').length, k = n > 14 ? ' style="--rod-k:' + (0.158 * 12.5 / n).toFixed(4) + '"' : '';
     return '<footer class="rod">\n' +
       '  <div class="rod-nome" aria-hidden="true"' + k + '><span>' + esc(D.perfil.nome) + '</span></div>\n' +
-      '  <p class="rod-adv" aria-hidden="true">' + esc(D.perfil.profissao) + '</p>\n' +
+      '  <p class="rod-adv" aria-hidden="true">' + cola(esc(D.perfil.profissao)) + '</p>\n' +
       '  <div class="rod-linha">\n' +
       '    <span>' + esc(D.perfil.nome) + (reg ? ' · ' + esc(reg) : '') + '</span>\n' +
       (nota ? '    <span>' + esc(nota) + '</span>\n' : '') +
@@ -343,7 +353,7 @@
     t('perfil.local', D.perfil.local, L.local, 'Perfil · cidade');
     var comChamada = D.chamada && D.chamada.visivel !== false;   // a chamada final usa o mesmo número
     if (D.principal.visivel !== false || comChamada) {
-      if (!/^\d{12,13}$/.test(String(D.principal.numero || '').replace(/\D/g, ''))) p.push({ campo: 'principal.numero', onde: 'Botão principal · número', msg: 'número do WhatsApp incompleto (com 55 e DDD)' });
+      if (!zapValido(D.principal.numero)) p.push({ campo: 'principal.numero', onde: 'Botão principal · número', msg: 'número do WhatsApp inválido: 55 + DDD + número (celular com 9 dígitos começando com 9), sem 0 e sem repetir o 55' });
     }
     if (D.principal.visivel !== false && !String(D.principal.texto || '').trim()) p.push({ campo: 'principal.texto', onde: 'Botão principal · texto', msg: 'está vazio' });
     if (comChamada && !String(D.chamada.botao || '').trim()) p.push({ campo: 'chamada.botao', onde: 'Chamada final · botão', msg: 'está vazio' });
@@ -367,6 +377,14 @@
         l('blocos.' + bi + '.itens.' + ii + '.link', it.link, nomeB + ' · ' + (it.nome || it.titulo || it.rede || 'item ' + (ii + 1)));
       });
     });
+    // regra da casa (17/12/2026): o profissional aparece de corpo inteiro e de frente, saindo do anel; NUNCA o rosto numa moldura (redonda,
+    // oval, quadrada). Página de pessoa (perfil.tipo 'pessoa', o padrão) só na composição "anel", com o recorte declarado
+    // como 'corpo' ou 'meio-corpo'; "tipo", "tela" e "cartao" ficam para marca (logo de clínica, empresa)
+    if ((D.perfil.tipo || 'pessoa') === 'pessoa') {
+      if (comp && comp !== 'anel') p.push({ campo: 'perfil.retrato', onde: 'Perfil · retrato', msg: 'página de profissional só na composição "anel", de corpo; a composição "' + comp + '" põe o rosto numa moldura' });
+      var enq = D.perfil.retrato && D.perfil.retrato.enquadramento;
+      if (enq !== 'corpo' && enq !== 'meio-corpo') p.push({ campo: 'perfil.retrato.enquadramento', onde: 'Perfil · retrato', msg: 'declare o enquadramento do recorte: "corpo" ou "meio-corpo" (da cabeça até pelo menos o quadril, de frente; busto, rosto e perfil não servem)' });
+    }
     // o retrato precisa da régua da composição (o painel já recusa na hora; aqui vale para o que vier pronto)
     if (comp && D.perfil.retrato && !/^data:/.test(String(D.perfil.retrato.src || ''))) {
       var rr = regraRetrato(comp);
@@ -405,7 +423,7 @@
     return p;
   }
 
-  var API = { regras: REGRAS, regraRetrato: regraRetrato, pagina: pagina, problemas: problemas, linkValido: linkValido, zap: zap, palavras: palavras, registro: registro };
+  var API = { regras: REGRAS, regraRetrato: regraRetrato, pagina: pagina, problemas: problemas, linkValido: linkValido, zap: zap, zapValido: zapValido, palavras: palavras, registro: registro };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   else raiz.LK_MONTA = API;
 })(typeof window !== 'undefined' ? window : globalThis);
