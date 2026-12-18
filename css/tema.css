@@ -1,0 +1,59 @@
+/* @tema
+   nome: ameixa
+   composicao: anel
+   fontes: playfair-dmsans
+   seta: simples
+   cursor: nenhum
+   cor: #1E0F19
+   fundo: profundo
+   secoes: abertas
+*/
+/* Tema AMEIXA: a cor da marca (#80406C), ameixa profunda no fundo da versão escura e rosado claro na clara; rosa nos
+   títulos e dourado só em detalhe (índice, números, o título acima do nome, partículas). Fundo com profundidade (luz
+   ameixa e dourada, grade fina e partículas) e seções abertas, sem caixa em volta de texto. Serifa Playfair Display e
+   texto DM Sans; cantos 20/32/16. */
+:root{
+  --ameixa:#80406C;       /* a cor da marca */
+  --ameixa-2:#5A2B4B;
+  --noite-a:#1E0F19;      /* fundo da versão escura */
+  --noite-a2:#2A1523;
+  --vinho:#3A1D31;        /* painel e superfícies da versão escura */
+  --rosado:#FBF5F7;       /* fundo da versão clara */
+  --rosado-2:#F3E7EC;
+  --nevoa-a:#F8EEF3;      /* texto da versão escura */
+  --malva:#DDC6D3;        /* apoio da versão escura */
+  --malva-c:#6E4A60;      /* apoio da versão clara */
+  --tinta-a:#2B1424;      /* texto da versão clara */
+  --rosa:#E9A7C2;         /* rosa da marca */
+  --ouro:#D8B47A;         /* detalhe dourado na escura (9,4:1 no fundo) */
+  --ouro-c:#7E5F26;       /* detalhe dourado na clara (5,5:1 no fundo; 4,5:1 sobre a luz ameixa) */
+  --serifa:'Playfair Display',Georgia,'Times New Roman',serif;
+  --sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --canto:20px;
+  --canto-g:32px;
+  --canto-p:16px;
+  --sombra-cartao:none;
+  --sel-f:var(--ouro);--sel-t:var(--noite-a);
+  --pular-f:var(--nevoa-a);--pular-t:var(--noite-a);
+  --previa-f:rgba(30,15,25,.86);--previa-borda:var(--ouro);--previa-t:var(--nevoa-a);
+  --halo-1:240,190,215;--halo-2:232,204,148;
+  --capa-f:#140A11;--ct-f:var(--ameixa-2);--ct-t:#FFF4F8;--ct-a:#F3D9E5;--mini-f:var(--vinho);
+  --idx-f:var(--vinho);--idx-t:var(--nevoa-a);--idx-t-on:var(--noite-a);--idx-brilho:var(--ouro);
+  --faixa-f:var(--vinho);--faixa-t:var(--nevoa-a);--faixa-a:var(--ouro);
+  --pn-a:var(--ameixa);--pn-b:var(--ameixa-2);--pn-tinta:#FFF4F8;--pn-apoio:#F3D9E5;--pn-realce:#FFD6E6;
+  --pn-bt-f:#FFF4F8;--pn-bt-t:#4A2140;--pn-bt-h:#FFFFFF;--pn-brilho:#E8CC94;--pn-aro:rgba(255,244,248,.9);
+  --tela-f:var(--noite-a);--veu-dlg:rgba(30,15,25,.72)
+}
+html[data-modo="escuro"]{--base:var(--noite-a);--alt:var(--noite-a2);--painel-c:var(--vinho);--tinta:var(--nevoa-a);--apoio:var(--malva);--realce:#F2B8CF;
+  --macio:rgba(248,238,243,.06);--macio-2:rgba(248,238,243,.12);--guia:rgba(221,198,211,.1);--cartao:var(--vinho);
+  --bt-f:var(--nevoa-a);--bt-t:var(--noite-a);--bt-h:#FFFFFF;--luz:rgba(216,180,122,.08);--folha:var(--vinho);--brilho:var(--ouro);--erro:var(--rosa);--aro:rgba(248,238,243,.9);--aro-luz:248,238,243;--veu:30,15,25;--veu-a:.66;
+  --luz-frente:var(--luz);--dlg-f:var(--vinho);--anel-campo:rgba(221,198,211,.6);--erro-p:#F2B8CF;
+  --fundo-luz-a:rgba(128,64,108,.42);--fundo-luz-b:rgba(216,180,122,.1);--fundo-alto:#2A1323;--fundo-baixo:#160A12;--fundo-grade:rgba(221,198,211,.045);
+  --part-a:rgba(232,204,148,.55);--part-b:rgba(242,184,207,.4);--alt-vela:rgba(42,21,35,.5);--linha-sec:rgba(221,198,211,.16)}
+html[data-modo="claro"]{--base:var(--rosado);--alt:var(--rosado-2);--painel-c:#FFFFFF;--tinta:var(--tinta-a);--apoio:var(--malva-c);--realce:var(--ameixa);
+  --macio:rgba(43,20,36,.05);--macio-2:rgba(43,20,36,.1);--guia:rgba(43,20,36,.1);--cartao:#FFFFFF;
+  --sombra-cartao:0 1px 2px rgba(43,20,36,.06),0 6px 14px -6px rgba(43,20,36,.12),0 18px 36px -18px rgba(90,43,75,.2);
+  --bt-f:var(--tinta-a);--bt-t:var(--rosado);--bt-h:#4A2140;--luz:rgba(138,106,46,.07);--folha:#FFFFFF;--brilho:var(--ouro-c);--erro:var(--ameixa);--aro:var(--tinta-a);--aro-luz:43,20,36;--veu:251,245,247;--veu-a:.62;
+  --luz-frente:rgba(255,255,255,.95);--dlg-f:#FFFFFF;--anel-campo:rgba(43,20,36,.5);--erro-p:#80406C;
+  --fundo-luz-a:rgba(128,64,108,.09);--fundo-luz-b:rgba(216,180,122,.16);--fundo-alto:#F6E9EF;--fundo-baixo:#F8EEF2;--fundo-grade:rgba(90,43,75,.05);
+  --part-a:rgba(126,95,38,.4);--part-b:rgba(128,64,108,.28);--alt-vela:rgba(243,231,236,.55);--linha-sec:rgba(43,20,36,.14)}
