@@ -19,7 +19,7 @@
       etiqueta: 30, titulo: 40, frente: 28, casaItem: 44,
       cursoNome: 40, cursoAssunto: 48, videoTitulo: 110, videoOrigem: 24,
       escritorioNome: 30, escritorioComplemento: 20, escritorioTexto: 90,
-      rede: 24, endereco: 32, seguidores: 10, chamadaTitulo: 60, chamadaBotao: 24, link: 300,
+      rede: 24, endereco: 32, seguidores: 10, chamadaTitulo: 30, chamadaBotao: 24, link: 300,
       servicoNome: 34, servicoTexto: 90, agendaRotulo: 24, agendaValor: 28, agendaEndereco: 110, indice: 12,
       sobreAbertura: 120, sobreParagrafo: 260, sobreDestaque: 120, sobreFato: 120, sobreAtendimento: 110
     },
@@ -31,7 +31,7 @@
       capa: { largura: 290, altura: 387, rotulo: 'capa' },
       mini: { largura: 202, altura: 252, rotulo: 'miniatura' },
       casaFoto: { largura: 940, altura: 940, rotulo: 'foto da casa' },  // quadrada, na largura do texto (até 470 px)
-      sobreFoto: { largura: 700, altura: 875, rotulo: 'foto do sobre mim' }  // v4.1: foto real 4:5, sem anel, até 350 px de largura
+      sobreFoto: { largura: 760, altura: 760, rotulo: 'foto do sobre mim' }  // recorte com fundo transparente, até 380 px de largura
     },
     // o retrato muda de tamanho conforme a composição da abertura: o mínimo é o dobro do maior tamanho em que aparece
     retratoPor: {
@@ -65,7 +65,7 @@
       if (comeca && !fecha) aberto = true;
       if (aberto && fecha && !comeca) aberto = false;
       var limpa = p.replace(/\*/g, '');
-      partes.push('<span class="pal"><span style="--i:' + (i++) + '">' + esc(limpa) + '</span></span>');
+      partes.push('<span class="pal"><span style="--i:' + (i++) + '">' + (ital ? '<em>' + esc(limpa) + '</em>' : esc(limpa)) + '</span></span>');
     });
     return partes.join(' ');
   }
@@ -120,18 +120,20 @@
   }
 
   /* ---------- partes da página ---------- */
-  // abertura "luz" (v4.0, aprovada em 23/12): o nome na letra das artes dela, o @ em azul, a linha,
-  // o anel fino com o corpo saindo dele e o botão do WhatsApp. Nada acima do nome
   function abertura(D) {
-    var r = D.perfil.retrato, P = D.perfil;
+    var nome = String(D.perfil.nome || '').trim().split(/\s+/);
+    // o título (Dra., Dr., Prof.) sai do nome grande e fica numa linha pequena acima dele: "Dra." / "Maria" / "Souza"
+    var pre = /^(Dr|Dra|Prof|Profa)\.?$/i.test(nome[0] || '') && nome.length > 2 ? nome.shift() : '';
+    var l1 = nome.slice(0, 1).join(' '), l2 = nome.slice(1).join(' ');
+    // cada letra sobe sozinha; o espaço fica como texto (uma caixa em linha só com espaço some)
+    var letras = function (t, i0) { return Array.prototype.map.call(t, function (c, i) { return c === ' ' ? ' ' : '<span class="l" style="--i:' + (i0 + i) + '">' + esc(c) + '</span>'; }).join(''); };
+    var h1 = '<h1 class="ab-nome" aria-label="' + esc(D.perfil.nome) + '">' + (pre ? '<span class="ab-pre" aria-hidden="true">' + esc(pre) + '</span>' : '') + '<span class="lin" aria-hidden="true">' + letras(l1, 0) + '</span>' +
+      (l2 ? ' <span class="lin" aria-hidden="true"><em>' + letras(l2, Math.max(0, l1.length - 2)) + '</em></span>' : '') + '</h1>';
+    var r = D.perfil.retrato;
+    // composição "anel": a largura da figura sai da proporção do recorte (o molde é .6273; outra proporção vai no estilo)
     var prop = (+r.largura && +r.altura) ? r.largura / r.altura : .6273;
     var estilo = Math.abs(prop - .6273) > .002 ? ' style="--fig-r:' + prop.toFixed(4) + '"' : '';
-    var arroba = P.arroba && P.arroba.endereco ? '    <a class="ab-arroba" href="' + esc(P.arroba.link) + '"' + externo(P.arroba.link) + '>' + esc(P.arroba.endereco) + '</a>\n' : '';
     return '<header class="ab" id="topo"' + estilo + '>\n' +
-      '  <div class="ab-txt">\n' +
-      '    <h1 class="ab-nome">' + esc(P.nome) + '</h1>\n' + arroba +
-      '    <p class="ab-linha">' + esc(P.linha) + (P.linha2 ? '<br>' + esc(P.linha2) : '') + '</p>\n' +
-      '  </div>\n' +
       '  <div class="ab-cena">\n' +
       '    <div class="conj">\n' +
       '      <div class="anel-mov" id="anel" aria-hidden="true"><i class="anel"></i></div>\n' +
@@ -140,12 +142,15 @@
       '      </div></div></div>\n' +
       '    </div>\n' +
       '  </div>\n' +
-      (D.principal.visivel !== false ? '  <a class="bt ab-bt" href="' + esc(zap(D.principal)) + '" target="_blank" rel="noopener">' + esc(D.principal.texto) + ' ' + SETA + '</a>\n' : '') +
+      '  <div class="ab-txt">\n' +
+      '    ' + h1 + '\n' +
+      '    <p class="ab-linha">' + esc(D.perfil.linha) + '</p>\n' +
+      (D.perfil.local ? '    <p class="ab-local">' + esc(D.perfil.local) + '</p>\n' : '') +
+      (D.principal.visivel !== false ? '    <a class="bt ab-bt" href="' + esc(zap(D.principal)) + '" target="_blank" rel="noopener">' + esc(D.principal.texto) + ' ' + SETA + '</a>\n' : '') +
+      '    <a class="ver" href="#links">Ver os links <i aria-hidden="true"></i></a>\n' +
+      '  </div>\n' +
       '</header>';
   }
-
-  // título reto, sem itálico e sem cor de destaque (asteriscos de rascunhos antigos são ignorados)
-  function reto(t) { return esc(String(t || '').replace(/\*/g, '')); }
 
   function cabeca(b, lado) {
     return '  <span class="etq rv">' + esc(b.etiqueta) + '</span>\n' +
@@ -153,12 +158,11 @@
   }
 
   var BLOCO = {
-    // v4.1 · Atuação: a frase grande, como nas artes dela; sem etiqueta acima; a lista sem número, separada por fios
     frentes: function (b) {
-      return '  <h2 class="rv tit-frase" id="t-' + b.id + '">' + reto(b.titulo) + '</h2>\n' +
-        '  <ul class="areas">\n' + (b.itens || []).map(function (t, i) {
-          return '    <li class="area rv" style="--i:' + i + '">' + quebra(t) + '</li>';
-        }).join('\n') + '\n  </ul>\n';
+      return cabeca(b) + '  <ol class="frentes">\n' + (b.itens || []).map(function (t, i) {
+        return '    <li class="frente rv" style="--i:' + i + '"><span class="frente-n" aria-hidden="true">' + (i < 9 ? '0' : '') + (i + 1) +
+          '</span><span class="frente-t">' + quebra(t) + '</span></li>';
+      }).join('\n') + '\n  </ol>\n';
     },
     cursos: function (b) {
       var it = b.itens || [], s = cabeca(b);
@@ -200,29 +204,40 @@
           '    </li>';
       }).join('\n') + '\n  </ul>\n';
     },
-    // v4.1 · Cursos: o título em duas colunas, a palavra à esquerda e a casa à direita, separadas por um fio do anel
     escritorio: function (b) {
-      return '  <h2 class="tit-par rv" id="t-' + b.id + '"><span class="tit-par-a">' + reto(b.titulo || b.etiqueta) + '</span>' +
-        '<span class="tit-par-b">' + esc(b.nome) + (b.complemento ? ' <small>' + esc(b.complemento) + '</small>' : '') + '</span></h2>\n' +
-        '  <div class="casa rv">\n' +
+      var nome = esc(b.nome).replace(/&amp;/g, '<em>&amp;</em>');
+      // seção aberta: o texto fica solto e só o botão é link
+      if (ABERTAS) return '  <h2 class="etq rv" id="t-' + b.id + '">' + esc(b.etiqueta) + '</h2>\n' +
+        '  <div class="casa painel rv">\n' +
         (b.foto && b.foto.src ? '    <span class="casa-foto">' + img(b.foto, { alt: b.foto.alt || '' }) + '</span>\n' : '') +
+        '    <p class="casa-nome">' + nome + (b.complemento ? ' <small>' + esc(b.complemento) + '</small>' : '') + '</p>\n' +
         '    <p class="casa-txt">' + esc(b.texto) + '</p>\n' +
         ((b.lista || []).length ? '    <ul class="casa-lista">' + b.lista.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>\n' : '') +
         '    <a class="bt casa-bt" href="' + esc(b.link) + '"' + externo(b.link) + '>' + esc(b.botao) + ' ' + SETA + '</a>\n' +
         '  </div>\n';
+      return '  <h2 class="etq rv" id="t-' + b.id + '">' + esc(b.etiqueta) + '</h2>\n' +
+        '  <a class="casa painel rv" href="' + esc(b.link) + '"' + externo(b.link) + '>\n' +
+        '    <i class="casa-anel" aria-hidden="true"></i>\n' +
+        (b.foto && b.foto.src ? '    <span class="casa-foto">' + img(b.foto, { alt: b.foto.alt || '' }) + '</span>\n' : '') +
+        '    <span class="casa-nome">' + nome + (b.complemento ? ' <small>' + esc(b.complemento) + '</small>' : '') + '</span>\n' +
+        '    <span class="casa-txt">' + esc(b.texto) + '</span>\n' +
+        ((b.lista || []).length ? '    <span class="casa-lista">' + b.lista.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</span>\n' : '') +
+        '    <span class="bt casa-bt">' + esc(b.botao) + ' ' + SETA + '</span>\n' +
+        '  </a>\n';
     },
-    // v4.1 · Sobre mim: a foto real dela no consultório, sem anel (o anel é só da abertura); o título numa placa
-    // que entra sobre a base da foto; textos, a frase dela e os fatos em tipografia, sem caixa
+    // sobre mim: a figura recortada sai de um anel fino; a frase dela é o título; textos, destaque, fatos e onde atende
+    // em tipografia, sem caixa (tudo em primeira pessoa, só o que ela publicou)
     sobre: function (b) {
-      var f = b.foto;
+      var f = b.foto, r = f && +f.largura && +f.altura ? (f.largura / f.altura).toFixed(4) : '';
       var fatos = b.fatos && (b.fatos.itens || []).filter(Boolean);
-      return (f && f.src ? '  <figure class="sobre-foto rv">' + img(f, { alt: f.alt || '' }) + '</figure>\n' : '') +
-        '  <h2 class="rv sobre-placa" id="t-' + b.id + '">' + reto(b.titulo) + '</h2>\n' +
+      return '  <span class="etq rv">' + esc(b.etiqueta) + '</span>\n' +
+        (f && f.src ? '  <div class="sobre-fig rv"' + (r ? ' style="--sobre-r:' + r + '"' : '') + '><i class="sobre-anel" aria-hidden="true"></i>' + img(f, { alt: f.alt || '' }) + '</div>\n' : '') +
+        '  <h2 class="rv tit sobre-tit" id="t-' + b.id + '">' + palavras(b.titulo) + '</h2>\n' +
         (b.abertura ? '  <p class="sobre-ab rv">' + esc(b.abertura) + '</p>\n' : '') +
         (b.paragrafos || []).filter(Boolean).map(function (t) { return '  <p class="sobre-txt rv">' + esc(t) + '</p>\n'; }).join('') +
         (b.destaque ? '  <p class="sobre-dest rv">' + esc(b.destaque) + '</p>\n' : '') +
         (fatos && fatos.length ? '  <div class="sobre-fatos rv">' + (b.fatos.rotulo ? '<span class="tipo">' + esc(b.fatos.rotulo) + '</span>' : '') + '<ul>' + fatos.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>\n' : '') +
-        (b.atendimento ? '  <p class="sobre-at rv">' + esc(b.atendimento) + '</p>\n' : '');
+        (b.atendimento ? '  <p class="sobre-at rv"><i aria-hidden="true"></i>' + esc(b.atendimento) + '</p>\n' : '');
     },
     // serviços: cada cartão abre o WhatsApp com a mensagem do serviço (sem preço: o valor fica para a conversa)
     servicos: function (b, D) {
@@ -253,21 +268,18 @@
         (b.mapa ? '    <a class="ag-mapa" href="' + esc(b.mapa) + '"' + externo(b.mapa) + '>' + esc(b.textoMapa || 'Ver no mapa') + '</a>\n' : '') +
         '  </div>\n';
     },
-    // v4.1.1 · Redes: o título na frente, o número embaixo, tudo no eixo do meio; depois a linha de cada conta
     redes: function (b) {
-      var it = b.itens || [], c = null;
-      it.forEach(function (r) { if (!c && String(r.seguidores || '').trim()) c = r; });
-      return '  <h2 class="rv tit-centro" id="t-' + b.id + '">' + reto(b.titulo) + '</h2>\n' +
-        (c ? '  <p class="redes-num rv"><b data-conta>' + esc(String(c.seguidores).trim()) + '</b><span>seguidores no ' + esc(c.rede) + '</span></p>\n' : '') +
-        '  <ul class="redes">\n' + it.map(function (r) {
-          return '    <li class="rv">\n' +
-            '      <a class="rede" href="' + esc(r.link) + '"' + externo(r.link) + '>\n' +
-            '        <span class="rede-v">' + esc(r.endereco) + '</span>\n' +
-            '        <span class="rede-n">' + esc(r.rede) + '</span>\n' +
-            '        ' + SETA + '\n' +
-            '      </a>\n' +
-            '    </li>';
-        }).join('\n') + '\n  </ul>\n';
+      return cabeca(b) + '  <ul class="redes">\n' + (b.itens || []).map(function (r) {
+        var conta = String(r.seguidores || '').trim();
+        return '    <li class="rv">\n' +
+          '      <a class="rede' + (conta ? ' rede-conta' : '') + '" href="' + esc(r.link) + '"' + externo(r.link) + '>\n' +
+          (conta ? '        <span class="rede-dado"><b data-conta>' + esc(conta) + '</b>seguidores</span>\n' : '') +
+          '        <span class="rede-v">' + esc(r.endereco) + '</span>\n' +
+          '        <span class="rede-n">' + esc(r.rede) + '</span>\n' +
+          '        ' + VAI + '\n' +
+          '      </a>\n' +
+          '    </li>';
+      }).join('\n') + '\n  </ul>\n';
     }
   };
   // rótulo de cada bloco no índice (as frentes ficam sob "Links", logo depois da abertura)
@@ -279,8 +291,7 @@
     var vis = D.blocos.filter(function (b) { return b.visivel !== false && BLOCO[b.tipo]; });
     var s = vis.map(function (b, i) {
       // o fundo alterna (faixa em degradê nos blocos pares) e o título troca de lado nos ímpares
-      // v4.1: cada seção com o seu tom e a sua montagem de título (nenhuma repetida)
-      var cls = 'sec sec-' + b.tipo;
+      var cls = 'sec' + (i % 2 === 0 ? ' tom-b' : ' lado-d');
       return '<section class="' + cls + '" id="' + b.id + '" aria-labelledby="t-' + b.id + '">\n' + BLOCO[b.tipo](b, D) + '</section>';
     }).join('\n\n');
     var idx = '<nav class="idx" id="idx" aria-label="Partes da página">\n  <div class="idx-trilho">\n    <i class="idx-pil" aria-hidden="true"></i>\n' +
@@ -292,17 +303,12 @@
     return '<div class="trilho">\n\n' + s + '\n\n' + idx + '\n\n</div>';
   }
 
-  // v4.1 · o fecho, no formato das artes dela: quadro branco com a foto, o nome, o @ e a frase; o botão do WhatsApp
   function chamada(D) {
     if (D.chamada.visivel === false) return '';
-    var f = D.chamada.foto || {}, P = D.perfil;
-    return '<section class="fecho" id="falar" aria-labelledby="t-falar">\n' +
-      '  <div class="fecho-post rv">\n' +
-      '    <div class="fecho-quem">' + (f.src ? '<img class="fecho-foto" src="' + esc(f.src) + '" alt="" width="' + (+f.largura || 0) + '" height="' + (+f.altura || 0) + '" loading="lazy" decoding="async">' : '') +
-      '<p><strong>' + esc(P.nome) + '</strong>' + (P.arroba && P.arroba.endereco ? '<span>' + esc(P.arroba.endereco) + '</span>' : '') + '</p></div>\n' +
-      '    <h2 class="fecho-tit" id="t-falar">' + reto(D.chamada.titulo) + '</h2>\n' +
-      '    <a class="fecho-bt" href="' + esc(zap({ numero: D.principal.numero, mensagem: D.chamada.mensagem || D.principal.mensagem })) + '" target="_blank" rel="noopener">' + esc(D.chamada.botao) + ' ' + SETA + '</a>\n' +
-      '  </div>\n' +
+    return '<section class="cf lado-d" id="falar" aria-labelledby="t-falar">\n' +
+      '  <i class="cf-anel" aria-hidden="true"></i>\n' +
+      '  <h2 class="rv tit cf-tit" id="t-falar">' + palavras(D.chamada.titulo) + '</h2>\n' +
+      '  <a class="bt cf-bt rv" href="' + esc(zap(D.principal)) + '" target="_blank" rel="noopener">' + esc(D.chamada.botao) + ' ' + SETA + '</a>\n' +
       '</section>';
   }
 
@@ -310,15 +316,19 @@
   function cola(t) { return String(t).replace(/(^|\s)((?:&amp;|·|[A-Za-zÀ-ÿ]{1,2})) (?=\S)/g, '$1$2&nbsp;'); }
   // o registro no conselho (OAB, CRM e RQE, CRO, CRP...), obrigatório na publicidade de quem tem conselho
   function registro(D) { return String(D.perfil.registro != null ? D.perfil.registro : (D.perfil.oab || '')).trim(); }
-  // v4.1 · rodapé: areia, o anel dela pequeno, o nome, o registro e a nota da prévia
   function rodape(D) {
-    var reg = registro(D), nota = D.rodape && D.rodape.nota, P = D.perfil;
-    var dado = [P.profissao, reg, String(P.linha2 || '').split(',')[0]].filter(function (x) { return String(x || '').trim(); }).map(esc).join(' · ');
-    return '<footer class="pe">\n' +
-      '  <i class="pe-aro" aria-hidden="true"></i>\n' +
-      '  <p class="pe-nome">' + esc(P.nome) + '</p>\n' +
-      '  <p class="pe-dado">' + dado + '</p>\n' +
-      (nota ? '  <p class="pe-nota">' + esc(nota) + '</p>\n' : '') +
+    var reg = registro(D), nota = D.rodape && D.rodape.nota;
+    // o nome grande ocupa a coluna; nome longo encolhe (o molde cabe 14 letras; a conta deixa folga para letra larga,
+    // e o main.js acerta o que ainda passar com a fonte real)
+    var n = String(D.perfil.nome || '').length, k = n > 14 ? ' style="--rod-k:' + (0.158 * 12.5 / n).toFixed(4) + '"' : '';
+    return '<footer class="rod">\n' +
+      '  <div class="rod-nome" aria-hidden="true"' + k + '><span>' + esc(D.perfil.nome) + '</span></div>\n' +
+      '  <p class="rod-adv" aria-hidden="true">' + cola(esc(D.perfil.profissao)) + '</p>\n' +
+      '  <div class="rod-linha">\n' +
+      '    <span>' + esc(D.perfil.nome) + (reg ? ' · ' + esc(reg) : '') + '</span>\n' +
+      (nota ? '    <span>' + esc(nota) + '</span>\n' : '') +
+      '  </div>\n' +
+      '  <div class="rod-fim"><span>© ' + esc(D.perfil.nome) + '</span></div>\n' +
       '</footer>';
   }
 
