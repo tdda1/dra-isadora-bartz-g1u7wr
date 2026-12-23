@@ -8,7 +8,7 @@
    Formas redondas e pílulas, nada de linha seca nem de caixa quadrada;
    tela inteira (fundo e fios de borda a borda; no computador só o
    conteúdo fica na coluna de 520 px). Só transform e opacity nas
-   animações (o anel da vinheta usa stroke-dashoffset). Sem will-change,
+   animações. Sem will-change,
    sem mix-blend-mode e sem desfoque (filter ou sombra borrada).
    ========================================================== */
 :root{
@@ -61,7 +61,7 @@ ul,ol{list-style:none}
 h1,h2,h3{font-family:var(--serifa);font-weight:500}
 /* na coluna de 520 px o título fica entre 42 e 46 px */
 h2{font-size:clamp(42px,5.8vw,46px);line-height:.98;letter-spacing:-.016em;margin:clamp(14px,2.2vh,24px) 0 26px}
-h1 em,h2 em{font-style:italic;color:var(--realce)}
+h1 em,h2 em{font-style:normal;color:inherit}
 .etq{display:inline-block;font:500 12px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--apoio)}
 h2.etq{display:block;margin:0}
 /* seções com o título à direita: o lado alterna de uma seção para a outra */
@@ -112,54 +112,6 @@ a:active .vai::before,a:focus-visible .vai::before{transform:scale(2.6)}
   background-size:var(--passo) 100%;background-position:calc(50% + var(--passo) / 2) 0;
   -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 22%,#000 78%,transparent 100%);
   mask-image:linear-gradient(180deg,transparent 0%,#000 22%,#000 78%,transparent 100%)}
-
-/* ==========================================================
-   CARREGAMENTO + VINHETA (uma vez por sessão)
-   1) Carregamento: o nome sobe de dentro da máscara; o contador e a
-      barra mostram o progresso REAL (fontes, imagem da abertura
-      decodificada, dois quadros sem travar), com teto de 2,5 s.
-   2) Vinheta, 2 s: o anel de luz se desenha em volta do nome, a linha
-      de baixo sobe e a cortina sobe abrindo a página, quando o anel da
-      abertura se abre.
-   Só existe quando o script do <head> liga a classe vin-on (sem JS não
-   existe). Botão "Pular"; qualquer toque, tecla ou rolagem também pula.
-   Saída segura: se o main.js não vier, some sozinha em 4,6 s.
-   Com movimento reduzido: só um apagar de 0,5 s.
-   ========================================================== */
-.vin{display:none}
-.vin-on .vin{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:var(--base);color:var(--tinta);cursor:pointer;animation:vin-seguranca .5s linear 4.6s forwards}
-.vin-toca .vin{animation:vin-cortina .5s cubic-bezier(.7,0,.2,1) 1.5s forwards,vin-fim .01s linear 2s forwards}
-.vin>*{grid-area:1/1}
-.vin-anel{display:block;width:min(74vw,62vh,520px);height:auto;overflow:visible}
-.vin-aro{stroke:var(--aro);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
-.vin-toca .vin-aro{animation:vin-anel 1.1s cubic-bezier(.6,0,.2,1) forwards}
-.vin-txt{display:grid;justify-items:center;gap:8px}
-.vin-nome,.vin-sub{overflow:hidden}
-.vin-nome{padding:0 .12em .16em;margin-bottom:-.16em;font:500 clamp(36px,5.2vw,74px)/1.14 var(--serifa);letter-spacing:-.012em;white-space:nowrap}
-.vin-sub{padding-left:.5em;font:500 clamp(10.5px,.95vw,13px)/1.7 var(--sans);letter-spacing:.5em;text-transform:uppercase;color:var(--apoio)}
-.vin-nome span,.vin-sub span{display:block;transform:translateY(112%)}
-.vin-nome span{animation:vin-sobe .55s var(--ease) .05s forwards}
-/* a subida do nome espera as fontes (no máximo 1,2 s), para a letra não trocar no meio do movimento */
-html.vin-on:not(.fontes) .vin-nome span{animation-play-state:paused}
-.vin-toca .vin-sub span{animation:vin-sobe .55s var(--ease) .2s forwards}
-/* contador e barra fina de progresso (redonda) */
-.vin-base{align-self:end;justify-self:stretch;display:flex;align-items:flex-end;gap:20px;padding:0 calc(var(--pad) + 112px) calc(clamp(22px,5vh,46px) + env(safe-area-inset-bottom)) var(--pad);transition:opacity .4s}
-.vin-num{min-width:2.3ch;font:500 clamp(46px,6vw,92px)/.74 var(--serifa);letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums}
-.vin-barra{flex:1;height:2px;margin-bottom:4px;border-radius:2px;background:var(--macio-2);overflow:hidden}
-.vin-barra b{display:block;height:100%;border-radius:2px;background:var(--brilho);transform:scaleX(0);transform-origin:left}
-.vin-toca .vin-base{opacity:0}
-/* botão discreto "Pular" */
-.vin-pular{position:absolute;right:var(--pad);bottom:calc(clamp(22px,5vh,46px) - 12px + env(safe-area-inset-bottom));z-index:2;height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--macio-2);color:var(--tinta);font:500 12.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:background-color .3s}
-.vin-pular:hover{background:var(--macio)}
-.vin-pular:focus-visible{border-radius:999px}
-.vin-pulou .vin,.vin-saiu .vin{display:none}
-/* com o main.js no comando, a entrada da abertura espera a cortina subir */
-html.vin-js:not(.vin-abre) .anel,html.vin-js:not(.vin-abre) .disco,html.vin-js:not(.vin-abre) .l,html.vin-js:not(.vin-abre) .ab-linha,html.vin-js:not(.vin-abre) .ab-bt,html.vin-js:not(.vin-abre) .ver{animation-play-state:paused}
-@keyframes vin-anel{to{stroke-dashoffset:0}}
-@keyframes vin-sobe{from{transform:translateY(112%)}to{transform:translateY(0)}}
-@keyframes vin-cortina{to{transform:translateY(-100%)}}
-@keyframes vin-fim{to{visibility:hidden}}
-@keyframes vin-seguranca{to{opacity:0;visibility:hidden}}
 
 /* ==========================================================
    TOPO: transparente, fino, sem caixa. A etiqueta de
@@ -223,10 +175,8 @@ html[data-modo="claro"] .anel::before{display:none}
 .ab-linha{max-width:31ch;margin-top:16px;font-size:15.5px;line-height:1.6;color:var(--apoio);animation:ab-surge .9s var(--ease) .74s both}
 /* o título (Dra., Dr., Prof.) numa linha pequena acima do nome: não ocupa altura (a abertura segue a medida do molde) */
 .ab-pre{position:relative;display:block;height:0;top:calc(var(--nome) * -.4);font:italic 500 calc(var(--nome) * .3)/1 var(--serifa);letter-spacing:.01em;color:var(--brilho);animation:ab-surge .9s var(--ease) .2s both}
-html.vin-js:not(.vin-abre) .ab-pre{animation-play-state:paused}
 html[data-comp="cartao"] .ab-pre{height:auto;top:0;margin-bottom:.14em}
 .ab-local{margin-top:10px;padding-left:.02em;font:500 11px/1.4 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--brilho);animation:ab-surge .9s var(--ease) .8s both}
-html.vin-js:not(.vin-abre) .ab-local{animation-play-state:paused}
 .ab-bt{width:100%;margin-top:22px;animation:ab-surge .9s var(--ease) .86s both}
 .ver{justify-self:center;display:inline-flex;align-items:center;gap:12px;min-height:48px;margin-top:6px;padding:0 16px;border-radius:999px;color:var(--apoio);font:500 11.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;animation:ab-surge .9s var(--ease) .98s both}
 /* o ponto que desce: o indicador do projeto, pequeno */
@@ -479,21 +429,8 @@ main{display:block}
 .cf-tit{position:relative;margin:0;font-size:clamp(46px,12.4vw,62px);line-height:.95}
 .cf-bt{position:relative;width:100%;margin-top:clamp(28px,5vh,44px)}
 
-/* ==========================================================
-   8. RODAPÉ (o do site, de borda a borda): nome gigante, linha espaçada, registro e ©; sem fios
-   ========================================================== */
-.rod{position:relative;padding:clamp(64px,12vh,140px) 0 calc(clamp(22px,3.4vh,34px) + env(safe-area-inset-bottom));background:var(--base);overflow:hidden}
-.rod-nome{margin:0 var(--lado);font:500 calc(var(--col) * var(--rod-k,.158) * var(--rod-fit,1))/.98 var(--serifa);letter-spacing:-.02em;white-space:nowrap;text-align:center;overflow:hidden}
-.rod-nome span{display:inline-block;padding-bottom:.1em}
-.rod-adv{margin:4px var(--lado) 0;padding-left:.62em;font:500 11px/1.4 var(--sans);letter-spacing:.62em;text-transform:uppercase;text-align:center;color:var(--apoio)}
-.rod-linha,.rod-fim{display:flex;flex-direction:column;align-items:flex-start;gap:12px 28px;padding:0 var(--lado)}
-.rod-linha{margin-top:clamp(36px,7vh,80px);padding-bottom:22px;font-size:14px;line-height:1.5;color:var(--apoio)}
-.rod-linha span:first-child{color:var(--tinta)}
-.rod-linha span+span{max-width:38ch;font-size:13.5px;line-height:1.5;color:var(--apoio)}
-.rod-fim{font-size:13px;color:var(--apoio)}
-
 /* algarismos alinhados na serifa (o atalho font: zera font-variant-numeric, por isso fica aqui, depois de tudo) */
-.ab-nome,.vin-nome,h2,.frente-n,.frente-t,.item-nome,.dest-nome,.ct-b,.ct-c,.casa-nome,.rede-v,.rod-nome,.rod-linha,.serv-n,.serv-nome,.ag-linhas dd{font-variant-numeric:lining-nums}
+.ab-nome,h2,.frente-n,.frente-t,.item-nome,.dest-nome,.ct-b,.ct-c,.casa-nome,.rede-v,.serv-n,.serv-nome,.ag-linhas dd{font-variant-numeric:lining-nums}
 
 /* ==========================================================
    COMPUTADOR: o índice vira os pontinhos do site, com rótulo, ao lado da coluna
@@ -535,9 +472,6 @@ html.com-rascunho .ab{padding-top:var(--faixa-h,44px)}
 /* ---------- larguras de celular ---------- */
 @media (max-width:640px){
   .bt{height:54px;padding:0 24px}
-}
-@media (min-width:641px){
-  .vin-aro{stroke-width:.9}
 }
 
 /* ---------- telas baixas: a figura entra mais por baixo do nome para não encolher demais ---------- */
@@ -585,7 +519,6 @@ html[data-fundo="profundo"] body::after{content:"";position:fixed;left:0;right:0
   animation:lk-poeira 64s linear infinite}
 @keyframes lk-poeira{to{transform:translate3d(0,-360px,0)}}
 html[data-fundo] .tom-b{background:linear-gradient(180deg,transparent 0%,var(--alt-vela,transparent) 24%,var(--alt-vela,transparent) 76%,transparent 100%)}
-html[data-fundo] .rod{background:transparent}
 
 /* D11 · fundo "arcos": arcos concêntricos finos em volta do anel da abertura, que se apagam com a distância, e uma luz
    que respira devagar (só opacidade) */
@@ -657,20 +590,44 @@ html[data-secoes="abertas"] .casa-bt{margin-top:28px}
 html[data-secoes="abertas"] .ag-linhas div{border-radius:0;background:none;padding:12px 0;border-top:1px solid var(--linha-s)}
 html[data-secoes="abertas"] :is(.item,.video,.rede,.serv,.dest,.casa):focus-visible{outline-offset:4px;border-radius:6px}
 
-/* ---------- quem pede menos movimento no sistema: nada se move, tudo aparece; a vinheta vira um apagar de 0,5 s ---------- */
+/* ---------- quem pede menos movimento no sistema: nada se move, tudo aparece ---------- */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .seta,:is(a,button):is(:hover,:focus-visible) .seta{--seta-s:1;--seta-x:0px;transition:none}
   .rv-on .rv,.rv-on .tit .pal>span{opacity:1;transform:none}
-  .vin-nome span,.vin-sub span{transform:none}
-  .vin-on .vin{animation:vin-seguranca .5s linear 4.6s forwards!important;transition:opacity .5s linear!important}
-  .vin-toca .vin{opacity:0}
-  .vin-anel,.vin-base{display:none}
 }
 @media (prefers-reduced-motion:no-preference){
   html{scroll-behavior:smooth}
 }
 @media print{
-  .topo,.vin,.idx,.fios,.cur{display:none!important}
+  .topo,.idx,.fios,.cur{display:none!important}
   .rv-on .rv,.rv-on .tit .pal>span{opacity:1!important;transform:none!important}
 }
+
+/* T26 (23/12/2026): no celular nenhum texto abaixo de 14 px e o texto corrido em 16 px. Só o tamanho muda; nas
+   maiúsculas espaçadas o espaço entre letras diminui um pouco para a linha caber na mesma largura */
+.pular:not(:focus){width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.etq{font-size:14px;letter-spacing:.16em}
+.tipo{font-size:14px;letter-spacing:.12em}
+.previa{font-size:14px;letter-spacing:.14em}
+.ab-local{font-size:14px;letter-spacing:.22em}
+.ver{margin-top:8px;font-size:14px;letter-spacing:.12em}
+.casa-nome small{font-size:14px;letter-spacing:.3em}
+.ct-a{font-size:14px;letter-spacing:.12em}
+.item-ass,.casa-lista span,.ag-linhas dt,.rede-n,.rede-dado,.faixa-rascunho{font-size:14px}
+.ag-mapa{font-size:14px;letter-spacing:.12em}
+.idx a{font-size:14px;letter-spacing:.1em}
+.ab-linha,.sobre-txt,.sobre-fatos li,.sobre-at,.casa-txt,.ag-end{font-size:16px}
+/* T26: na barra de baixo que rola de lado, o item que aparece cortado mostra mais da metade (dá para tocar) e o
+   seguinte começa fora da tela. Antes, o 4º item ficava com 30 px à vista em 360–412 e o centro dele não recebia o toque */
+@media (max-width:374.98px){.idx-trilho{--pil:calc((100vw - 24px) / 2.6)}}
+@media (min-width:375px) and (max-width:479.98px){.idx-trilho{--pil:calc((100vw - 24px) / 3.6)}}
+
+/* Trava do dono (23/12/2026): sem pílula e título numa cor e num estilo. Cada tema dá a forma própria em
+   --forma (botões), --forma-barra (barra de seções), --forma-aba (aba e itens da barra) e --forma-p (selo, "ver os
+   links", mapa, etiquetas e "pular"); nenhum canto passa da metade da altura da peça */
+.bt,.bt:focus-visible{border-radius:var(--forma,10px)}
+@media (max-width:899.98px){.idx{border-radius:var(--forma-barra,10px)}}
+.idx a,.idx a:focus-visible,.idx-pil{border-radius:var(--forma-aba,8px)}
+.previa,.ver,.ver:focus-visible,.ag-mapa,.ag-mapa:focus-visible,.casa-lista span,.pular{border-radius:var(--forma-p,6px)}
+h1 em,h2 em,h3 em,.casa-nome em,html[data-destaque] .tit em{font-family:inherit;font-style:normal;font-weight:inherit;font-size:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit}

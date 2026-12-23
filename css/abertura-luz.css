@@ -1,0 +1,117 @@
+/* v4.0 · 1ª tela "luz" (aprovada em 23/12/2026). Só a abertura muda; as seções seguem o tema de antes.
+   Identidade medida nas cópias das fotos e artes dela (IMAGENS.md, seção Identidade):
+   céu do Arpoador #DAE3E6 → fundo do alto; areia da praia #F1E5D1 → fundo de baixo; café #27130B → a letra e o botão;
+   mel do retrato #6A4F37 → o texto de apoio; o azul do @ das artes #4D70A2 (escurecido para ler) → o @isabartz;
+   o metal do anel da foto no Rio #344C4A → o aro. Letra do nome: League Spartan, a geométrica das artes dela.
+   Abre na versão clara. Sem pílula, sem itálico colorido, sem etiqueta acima do nome, sem "ver os links". */
+html[data-ab="luz"]{
+  --luz-ceu:#E6EDEF;--luz-ceu-2:#EEEDE6;--luz-areia:#F1E5D1;--luz-sol:255,255,255;
+  --luz-tinta:#27130B;--luz-apoio:#6A4F37;--luz-arroba:#2E5590;--luz-aro:#344C4A;
+  --luz-bt-f:#27130B;--luz-bt-t:#F7EFE2;--luz-bt-h:#3A2216;
+  --luz-geo:'League Spartan','Futura','Avenir Next',system-ui,sans-serif;
+  --luz-d:min(80vw,330px);
+}
+html[data-ab="luz"][data-modo="escuro"]{
+  --luz-ceu:#1B1612;--luz-ceu-2:#1F1712;--luz-areia:#26170F;--luz-sol:241,229,209;
+  --luz-tinta:#F1E5D1;--luz-apoio:#D2AE99;--luz-arroba:#A9CBEF;--luz-aro:#9DBDB8;
+  --luz-bt-f:#F1E5D1;--luz-bt-t:#27130B;--luz-bt-h:#FFFFFF;
+}
+
+/* o palco: céu no alto, areia embaixo, um sol branco e baixo à direita; a última faixa entra na cor da página */
+html[data-ab="luz"] .ab{
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);
+  min-height:100vh;min-height:100svh;padding-top:calc(var(--h-topo) + env(safe-area-inset-top) + 4px);overflow:hidden;
+  background:
+    radial-gradient(70% 34% at 84% 6%,rgba(var(--luz-sol),.85),rgba(var(--luz-sol),0) 72%),
+    linear-gradient(180deg,var(--luz-ceu) 0%,var(--luz-ceu-2) 40%,var(--luz-areia) 84%,var(--base) 100%);
+}
+html[data-ab="luz"][data-modo="escuro"] .ab{
+  background:
+    radial-gradient(70% 34% at 84% 6%,rgba(var(--luz-sol),.07),rgba(var(--luz-sol),0) 72%),
+    linear-gradient(180deg,var(--luz-ceu) 0%,var(--luz-ceu-2) 40%,var(--luz-areia) 84%,var(--base) 100%);
+}
+
+/* o nome, como ela assina as artes: geométrica, reto, na cor da letra; nada acima dele */
+html[data-ab="luz"] .ab-txt{grid-area:1/1;position:relative;z-index:7;display:block;padding:12px var(--lado) 0;color:var(--luz-tinta)}
+html[data-ab="luz"] .ab-txt::before{display:none}
+html[data-ab="luz"] .ab-nome{margin:0;font:600 clamp(40px,11.4vw,48px)/1.02 var(--luz-geo);letter-spacing:-.012em;color:var(--luz-tinta);max-width:9ch;
+  animation:ab-surge .9s var(--ease) .2s both}
+html.vin-js:not(.vin-abre)[data-ab="luz"] .ab-nome{animation-play-state:paused}
+html[data-ab="luz"] .ab-arroba{display:inline-flex;align-items:center;min-height:44px;margin-top:2px;font:500 16px/1 var(--sans);color:var(--luz-arroba);text-decoration:none;
+  animation:ab-surge .9s var(--ease) .5s both}
+html[data-ab="luz"] .ab-arroba:hover{text-decoration:underline;text-underline-offset:4px}
+html.vin-js:not(.vin-abre)[data-ab="luz"] .ab-arroba{animation-play-state:paused}
+html[data-ab="luz"] .ab-linha{max-width:34ch;margin:2px 0 0;font:400 15px/1.5 var(--sans);color:var(--luz-apoio)}
+
+/* o anel e o corpo saindo dele: o aro (o metal do anel da foto dela) fica atrás, a cabeça passa por cima da linha do alto
+   e o corpo desce até o botão, sumindo na areia */
+html[data-ab="luz"] .ab-cena{grid-area:2/1;position:relative;z-index:6;height:auto;min-height:0;align-self:stretch;pointer-events:none}
+html[data-ab="luz"] .conj{position:absolute;left:50%;top:clamp(18px,3.4svh,34px);bottom:auto;width:var(--luz-d);height:var(--luz-d);margin-left:calc(var(--luz-d) / -2)}
+html[data-ab="luz"] .anel{inset:0;-webkit-mask-image:linear-gradient(0deg,transparent 18%,#000 46%);mask-image:linear-gradient(0deg,transparent 18%,#000 46%)}
+html[data-ab="luz"] .anel::before{display:none}
+html[data-ab="luz"] .anel::after{inset:0;border:2px solid var(--luz-aro)}
+html[data-ab="luz"] .disco{--dd:var(--luz-d)}
+html[data-ab="luz"] .ab-masc{--luz-fh:calc(var(--luz-d) * 1.56);left:50%;top:calc(var(--luz-d) * -.1);height:var(--luz-fh);width:calc(var(--luz-fh) * var(--fig-r,.7285));margin-left:calc(var(--luz-fh) * var(--fig-r,.7285) / -2);
+  -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 66%,rgba(0,0,0,.35) 84%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(to bottom,#000 0,#000 66%,rgba(0,0,0,.35) 84%,rgba(0,0,0,0) 100%)}
+
+/* o botão: retângulo com a forma dela (canto reto em cima, curva embaixo), no café; por cima da base da figura */
+html[data-ab="luz"] .ab-bt{grid-area:2/1;align-self:end;position:relative;z-index:8;display:flex;align-items:center;justify-content:space-between;gap:14px;
+  width:auto;min-height:54px;margin:0 var(--lado) calc(18px + env(safe-area-inset-bottom));padding:0 20px;
+  border-radius:var(--forma,4px 4px 16px 16px);background:var(--luz-bt-f);color:var(--luz-bt-t);font:500 16px/1.2 var(--sans);letter-spacing:0;text-transform:none;text-decoration:none;box-shadow:none}
+html[data-ab="luz"] .ab-bt:hover{background:var(--luz-bt-h)}
+html[data-ab="luz"] .ab-bt .seta{flex:none;width:30px;height:12px;color:currentColor}
+html[data-ab="luz"] .ab-bt:focus-visible{outline:2px solid var(--luz-tinta);outline-offset:3px}
+
+/* telas baixas (≤ 700 px de altura): o anel encolhe para o corpo caber até o botão */
+@media (max-height:700px){html[data-ab="luz"]{--luz-d:min(70vw,250px)}}
+
+/* computador: duas colunas. O nome, o @, a linha e o botão à esquerda; o anel com o corpo à direita, até o pé da tela */
+@media (min-width:900px){
+  html[data-ab="luz"]{--luz-d:min(56svh,440px)}
+  html[data-ab="luz"] .ab{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto minmax(0,1fr);column-gap:40px;
+    padding:calc(var(--h-topo) + 4px) max(var(--pad),calc((100% - 1120px) / 2)) 0}
+  html[data-ab="luz"] .ab-txt{grid-area:2/1;padding:0}
+  html[data-ab="luz"] .ab-nome{font-size:clamp(56px,5.2vw,72px);max-width:10ch}
+  html[data-ab="luz"] .ab-linha{font-size:16px}
+  html[data-ab="luz"] .ab-bt{grid-area:3/1;align-self:start;justify-self:start;min-width:340px;margin:28px 0 0}
+  html[data-ab="luz"] .ab-cena{grid-area:1/2/5/3}
+  html[data-ab="luz"] .conj{top:auto;bottom:calc(var(--luz-d) * .44)}
+}
+
+/* ---------- Ajuste D21 (23/12, 13h41): fora o rodapé, o fecho e a lista numerada do molde ---------- */
+/* sem a barra de índice do molde (ela cruzava o retrato no computador) */
+html[data-ab="luz"] .idx{display:none}
+/* nenhum itálico colorido em título */
+html[data-ab="luz"] h2 em{font-style:normal;color:inherit}
+
+/* Atuação: a lista sem número e sem círculo; cada área na letra das artes dela, separada por um fio do aro */
+html[data-ab="luz"] .areas{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--luz-aro-fio,rgba(52,76,72,.35))}
+html[data-ab="luz"] .area{padding:14px 0 13px;border-bottom:1px solid var(--luz-aro-fio,rgba(52,76,72,.35));font:500 clamp(24px,6.6vw,32px)/1.12 var(--luz-geo);letter-spacing:-.008em;color:var(--tinta)}
+html[data-ab="luz"][data-modo="escuro"]{--luz-aro-fio:rgba(157,189,184,.35)}
+
+/* Fecho: no formato das artes dela (o nome, o @ e a frase), num quadro branco com a forma dela */
+html[data-ab="luz"] .fecho{width:var(--col);max-width:100%;margin:0 auto;padding:clamp(48px,8vh,72px) var(--pad) clamp(40px,7vh,64px)}
+html[data-ab="luz"] .fecho-post{padding:24px 22px 22px;border-radius:var(--forma,4px 4px 16px 16px);background:#FFFFFF;color:#27130B;border:1px solid rgba(39,19,11,.08)}
+html[data-ab="luz"][data-modo="escuro"] .fecho-post{background:#F1E5D1}
+html[data-ab="luz"] .fecho-quem{display:flex;align-items:center;gap:12px}
+html[data-ab="luz"] .fecho-foto{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 6%;background:#F1E5D1}
+html[data-ab="luz"] .fecho-quem p{margin:0;display:grid;gap:2px}
+html[data-ab="luz"] .fecho-quem strong{font:600 19px/1.1 var(--luz-geo);color:#27130B}
+html[data-ab="luz"] .fecho-quem span{font:500 15px/1.2 var(--sans);color:#2E5590}
+html[data-ab="luz"] .fecho-tit{margin:22px 0 0;font:400 clamp(28px,7.6vw,36px)/1.18 var(--sans);letter-spacing:-.012em;color:#27130B;text-align:left}
+html[data-ab="luz"] .fecho-bt{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:54px;margin-top:24px;padding:0 20px;border-radius:var(--forma,4px 4px 16px 16px);background:#27130B;color:#F7EFE2;font:500 16px/1.2 var(--sans);text-decoration:none}
+html[data-ab="luz"] .fecho-bt:hover{background:#3A2216}
+html[data-ab="luz"] .fecho-bt .seta{flex:none;width:30px;height:12px}
+html[data-ab="luz"] .fecho-bt:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+
+/* Rodapé: areia, o anel dela pequeno, o nome na letra das artes e o registro; nada do rodapé do molde */
+html[data-ab="luz"] .pe{position:relative;display:grid;gap:6px;padding:36px max(var(--pad),calc((100% - var(--col)) / 2 + var(--pad))) calc(36px + env(safe-area-inset-bottom));background:var(--luz-areia);color:var(--luz-tinta);overflow:hidden}
+html[data-ab="luz"] .pe-aro{position:absolute;right:-70px;top:-150px;width:180px;height:180px;border-radius:50%;border:2px solid var(--luz-aro);opacity:.5;pointer-events:none}
+html[data-ab="luz"] .pe p{position:relative;margin:0}
+html[data-ab="luz"] .pe-nome{font:600 22px/1.1 var(--luz-geo);color:var(--luz-tinta)}
+html[data-ab="luz"] .pe-dado{font:500 15px/1.5 var(--sans);color:var(--luz-tinta)}
+html[data-ab="luz"] .pe-nota{max-width:46ch;font:400 14px/1.5 var(--sans);color:var(--luz-apoio)}
+
+/* abertura de luz: sem os fios verticais por cima do texto */
+html[data-ab="luz"] .fios{display:none}

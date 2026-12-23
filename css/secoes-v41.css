@@ -1,0 +1,61 @@
+/* v4.1 (23/12/2026): o meio da página na linguagem da 1ª tela aprovada.
+   League Spartan nos títulos, DM Sans no texto, paleta das artes dela (céu, areia, café, verde do anel, azul do @).
+   Cada seção tem a sua montagem de título: Atuação = frase grande; Sobre = placa sobre a foto; Cursos = título em par;
+   Redes = o número. Sem etiqueta acima do título, sem itálico, sem pílula. Vãos entre seções em 116 px. */
+
+/* o fundo desenhado do molde antigo sai: a página fica nos tons lisos das fotos dela */
+html[data-ab="luz"] body::before,html[data-ab="luz"] body::after{content:none;display:none}
+
+/* faixas: cada seção encosta na outra; o respiro é 60 em cima e 56 embaixo (116 no total) */
+html[data-ab="luz"] .trilho{padding-bottom:0}
+html[data-ab="luz"] .sec{padding-top:60px;padding-bottom:56px}
+html[data-ab="luz"] .sec-frentes{padding-top:clamp(64px,10vh,88px)}   /* logo abaixo da 1ª tela, como estava */
+html[data-ab="luz"] .sec-sobre{background:var(--tom-ceu)}
+html[data-ab="luz"] .sec-redes{background:var(--tom-areia)}
+html[data-ab="luz"] .sec-redes{padding-bottom:40px}
+html[data-ab="luz"] .fecho{padding-top:32px}   /* o cartão branco tem respiro próprio: de texto a texto dá 116 */
+html[data-ab="luz"] .sec h2{font-family:var(--luz-geo);font-style:normal;color:var(--tinta)}
+html[data-ab="luz"] .sec h2 em,html[data-ab="luz"] .sec h2 i{font-style:normal;color:inherit}
+html[data-ab="luz"] .sec>.etq,html[data-ab="luz"] .sec .etq{display:none}
+
+/* 1. Atuação: a frase grande, como nas artes dela (peso, sem cor nem itálico) */
+html[data-ab="luz"] .tit-frase{max-width:10ch;margin:0 0 22px;font:600 clamp(40px,11.4vw,48px)/1 var(--luz-geo);letter-spacing:-.014em}
+
+/* 2. Sobre: a foto real do consultório, com o título numa placa encostada no canto de baixo */
+html[data-ab="luz"] .sobre-foto{position:relative;width:min(78%,350px);aspect-ratio:4/5;margin:0;border-radius:var(--forma);overflow:hidden;background:var(--macio)}
+html[data-ab="luz"] .sobre-foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+html[data-ab="luz"] .sobre-placa{position:relative;z-index:1;width:fit-content;max-width:min(72%,300px);margin:-72px 0 0 auto;padding:18px 20px 16px;border-radius:var(--forma);background:var(--cartao);box-shadow:0 0 0 1px var(--linha-sec);
+  font:600 clamp(28px,8vw,34px)/1.04 var(--luz-geo);letter-spacing:-.01em}
+html[data-ab="luz"] .sobre-ab{max-width:24ch;margin-top:30px;font:500 clamp(21px,5.8vw,24px)/1.25 var(--luz-geo);letter-spacing:-.004em;color:var(--tinta)}
+html[data-ab="luz"] .sobre-txt{color:var(--apoio)}
+html[data-ab="luz"] .sobre-dest{max-width:28ch;font:500 clamp(19px,5.2vw,21px)/1.4 var(--sans);font-style:normal;color:var(--tinta)}
+html[data-ab="luz"] .sobre-dest::before{width:2px;border-radius:0;background:var(--aro)}
+html[data-ab="luz"] .sobre-fatos li::before{border-radius:0;width:10px;height:2px;margin-top:.72em;background:var(--aro)}
+
+/* 3. Cursos: o título em par, a palavra grande e o nome da escola do outro lado do fio */
+html[data-ab="luz"] .tit-par{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:16px;margin:0 0 24px}
+html[data-ab="luz"] .tit-par-a{font:600 clamp(38px,10.6vw,46px)/1 var(--luz-geo);letter-spacing:-.014em}
+html[data-ab="luz"] .tit-par-b{display:block;padding:4px 0 4px 16px;border-left:2px solid var(--aro);font:600 18px/1.2 var(--luz-geo);letter-spacing:0}
+html[data-ab="luz"] .tit-par-b small{display:block;margin-top:4px;font:400 15px/1.35 var(--sans);letter-spacing:0;text-transform:none;color:var(--apoio)}
+html[data-ab="luz"] .casa{margin-top:0}
+html[data-ab="luz"] .casa-foto{border-radius:var(--forma)}
+html[data-ab="luz"] .casa-txt{margin-top:0}
+html[data-ab="luz"][data-secoes="abertas"] .casa-lista li{font:500 clamp(19px,5.2vw,21px)/1.3 var(--luz-geo);font-style:normal}
+html[data-ab="luz"][data-secoes="abertas"] .casa-lista li::before{content:"";counter-increment:none;flex:none;min-width:0;width:12px;height:2px;align-self:center;background:var(--aro)}
+html[data-ab="luz"] .casa-bt{margin-top:28px}
+html[data-ab="luz"] .casa-bt svg{flex:none}
+
+/* 4. Redes: o número grande no azul do @ das artes; título e conta centrados */
+html[data-ab="luz"] .sec-redes{text-align:center}
+html[data-ab="luz"] .redes-num{margin:20px 0 0}
+html[data-ab="luz"] .redes-num b{display:block;font:600 clamp(64px,19vw,84px)/.92 var(--luz-geo);letter-spacing:-.02em;font-variant-numeric:lining-nums;color:var(--link)}
+html[data-ab="luz"] .redes-num span{display:block;margin-top:8px;font:500 15px/1.4 var(--sans);color:var(--apoio)}
+html[data-ab="luz"] .tit-centro{margin:30px auto 22px;font:600 clamp(26px,7.2vw,30px)/1.1 var(--luz-geo);letter-spacing:-.008em}
+html[data-ab="luz"] .redes{text-align:left}
+html[data-ab="luz"][data-secoes="abertas"] .rede{padding:18px 0}
+html[data-ab="luz"] .rede-v{font:600 clamp(23px,6.1vw,28px)/1.08 var(--luz-geo);color:var(--tinta)}
+html[data-ab="luz"] .rede-n{font:400 14px/1.4 var(--sans);color:var(--apoio)}
+html[data-ab="luz"] .rede .vai,html[data-ab="luz"] .rede svg{color:var(--link)}
+
+/* paisagem e telas largas: a coluna continua em 520 px; a foto do Sobre não passa de 350 px */
+@media (min-width:641px){html[data-ab="luz"] .sobre-placa{margin-top:-84px}}
